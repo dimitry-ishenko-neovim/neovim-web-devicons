@@ -1,0 +1,6 @@
+Version: 5
+
+Template: GitHub
+Owner: nvim-tree
+Project: nvim-web-devicons
+Matching-Pattern: https://[^"]+/refs/tags/v(\d+(?:\.\d+)+)
