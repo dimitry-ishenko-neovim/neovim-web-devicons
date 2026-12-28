@@ -12,40 +12,29 @@ Provides [Nerd Font](https://www.nerdfonts.com/) [^1] icons (glyphs) for use by 
 A `lua` fork of [vim-devicons](https://github.com/ryanoasis/vim-devicons).
 
 > [!TIP]
-> nvim-web-devicons adds new icons as they are introduced to Nerd Fonts. Please ensure that you are using the latest version of the font as newly introduced icons may display incorrectly or as an "unknown character".
+> nvim-web-devicons is a rolling release, adding new icons as they are introduced to Nerd Fonts. Please ensure that you are using the latest version of the font as newly introduced icons may display incorrectly or as an "unknown character".
 
 > [!IMPORTANT]
-> Nerd fonts moved some symbols with version 3.0. Version 2.3 is meant for transition,
-> supporting both version 2 and version 3 icons.
-> Nvim-web-devicons requires version 2.3 or above to work properly. If you are unable to update
-> please use your plugin manager to pin version of nvim-web-dev icons to `nerd-v2-compat` tag.
+> Nerd fonts has introduced some breaking changes with the following releases.
+> Please use your plugin manager to pin nvim-web-devicons to the compatibility tag, for use with earlier Nerd Font versions.
+> - `3.3`: `nerd-v3.2-compat`
+> - `3.0`: `nerd-v2-compat`
 
 [^1]: Not limited to Nerd Font icons: unicode and other fonts may be used.
 
 ## Requirements
 
 - [neovim >=0.7.0](https://github.com/neovim/neovim/wiki/Installing-Neovim)
-- [A Patched Nerd Font](https://www.nerdfonts.com/)
+- [A Patched Nerd Font](https://www.nerdfonts.com/) >= 3.3
 
 ## Installation
 
-```vim
-Plug 'nvim-tree/nvim-web-devicons'
-```
-
-or with [packer.nvim](https://github.com/wbthomason/packer.nvim)
-
+### [vim.pack](https://neovim.io/doc/user/pack.html#vim.pack) - Neovim 0.12+ Native Plugin Manager
 ```lua
-use 'nvim-tree/nvim-web-devicons'
+vim.pack.add({
+  { src = 'https://github.com/nvim-tree/nvim-web-devicons' }
+})
 ```
-
-or with [lazy.nvim](https://github.com/folke/lazy.nvim)
-
-```lua
-{ "nvim-tree/nvim-web-devicons", opts = {} },
-```
-
-[![LuaRocks](https://img.shields.io/luarocks/v/nvim-tree/nvim-web-devicons?logo=lua&color=purple)](https://luarocks.org/modules/nvim-tree/nvim-web-devicons)
 
 ## Additional Icons
 
@@ -116,6 +105,14 @@ require'nvim-web-devicons'.setup {
  -- prevents cases when file doesn't have any extension but still gets some icon
  -- because its name happened to match some extension (default to false)
  strict = true;
+ -- prefer extension matches over exact filename matches (default to false)
+ -- e.g. `pnpm-lock.yaml` uses the yaml icon when enabled; filenames without a
+ -- matching extension retain their filename icon
+ prefer_extension = true;
+ -- globally enable matching by filename prefix: when neither the filename nor the
+ -- extension matches, the part before the first dot is looked up by filename,
+ -- e.g. `Dockerfile.dev` gets the `Dockerfile` icon (default to false)
+ prefix = true;
  -- set the light or dark variant manually, instead of relying on `background`
  -- (default to nil)
  variant = "light|dark";
@@ -170,6 +167,12 @@ The optional `options` argument can used to change how the plugin works the keys
 function will return a default if there is no matching icon. If the strict key is set
 to true this function will lookup icon specifically by filename, and if not found then
 specifically by extension, and fallback to default icon if default key is set to true.
+Set `prefer_extension = true` to reverse filename and extension precedence without
+disabling filename icons for files that have no matching extension. This can also
+override the global `prefer_extension` setting for a single call.
+If the prefix key is set to true and neither the name nor the extension matches, the part
+of the name before the first dot is looked up by filename e.g. `Dockerfile.dev` uses the
+`Dockerfile` icon.
 e.g.
 
 ```lua

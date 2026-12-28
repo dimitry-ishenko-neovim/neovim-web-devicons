@@ -50,6 +50,8 @@ end
 local global_opts = {
   override = {},
   strict = false,
+  prefer_extension = false,
+  prefix = false,
   default = false,
   color_icons = true,
   variant = nil,
@@ -272,7 +274,7 @@ function M.has_loaded()
   return loaded
 end
 
-local if_nil = vim.F.if_nil
+local if_nil = vim.nonnil or vim.F.if_nil
 function M.setup(opts)
   if loaded then
     return
@@ -288,6 +290,14 @@ function M.setup(opts)
 
   if user_icons.strict then
     global_opts.strict = true
+  end
+
+  if user_icons.prefer_extension then
+    global_opts.prefer_extension = true
+  end
+
+  if user_icons.prefix then
+    global_opts.prefix = true
   end
 
   global_opts.color_icons = if_nil(user_icons.color_icons, global_opts.color_icons)
@@ -359,6 +369,14 @@ local function get_icon_by_extension(name, ext, opts)
   return iterate_multi_dotted_extension(name, icon_table)
 end
 
+local function get_icon_by_prefix(name, opts)
+  if not if_nil(opts and opts.prefix, global_opts.prefix) or type(name) ~= "string" then
+    return nil
+  end
+  local prefix = name:match "^([^.]+)%.."
+  return prefix and icons_by_filename[prefix]
+end
+
 local function get_icon_data(name, ext, opts)
   if type(name) == "string" then
     name = name:lower()
@@ -370,14 +388,16 @@ local function get_icon_data(name, ext, opts)
 
   local has_default = if_nil(opts and opts.default, global_opts.default)
   local is_strict = if_nil(opts and opts.strict, global_opts.strict)
+  local prefer_extension = if_nil(opts and opts.prefer_extension, global_opts.prefer_extension)
+  local filename_icons = is_strict and icons_by_filename or icons
   local icon_data
-  if is_strict then
-    icon_data = icons_by_filename[name] or get_icon_by_extension(name, ext, opts) or (has_default and default_icon)
+  if prefer_extension then
+    icon_data = get_icon_by_extension(name, ext, opts) or filename_icons[name]
   else
-    icon_data = icons[name] or get_icon_by_extension(name, ext, opts) or (has_default and default_icon)
+    icon_data = filename_icons[name] or get_icon_by_extension(name, ext, opts)
   end
 
-  return icon_data
+  return icon_data or get_icon_by_prefix(name, opts) or (has_default and default_icon)
 end
 
 function M.get_icon(name, ext, opts)
