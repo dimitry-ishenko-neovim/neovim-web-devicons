@@ -1,3 +1,84 @@
+nvim-web-devicons (1:0.101.1-1) unstable; urgency=medium
+
+  [ Dimitry Ishenko ]
+  * Add d/watch
+  * Merge tag 'v0.101.1'
+
+  [ Alexander Courtis ]
+  * fix(luarocks): repackage for luarocks, publish dev releases from
+    master
+  * chore: enable luarocks-upload
+  * chore: add luarocks-upload trigger to release-please
+  * chore: set initial release-please version 0.100.0
+  * chore: add release-please
+  * chore: add dependabot
+  * docs: remove dead link to conventional commits cheat sheet
+  * docs: AI usage policy
+  * chore(#664): add Nvim 0.13 filetype icalendar (#666)
+  * docs: add nerd font compatibility tag information (#638)
+  * docs: CONTRIBUTING.md: update TOC (#631)
+  * docs: CONTRIBUTING.md: clarify what should be generated, using
+    official colours and add a TOC (#630)
+  * chore(deps): Nvim stable 0.12 (#626)
+
+  [ Rahul Chaube ]
+  * feat: add blyx icon (#663)
+
+  [ Anton Melnikov ]
+  * feat: add .dylib icon (#662)
+  * feat: add fnlm, rbi and rbs icons (#661)
+
+  [ Mohamed El mouhib ]
+  * test: include filetypes.lua in filetypes check (#660)
+  * feat(#483): add option prefer_extension (default off) to allow
+    extension icons to take precedence over filename (#659)
+
+  [ Pham Quang Dinh ]
+  * feat(#168): opt-in prefix matching for filenames (#658)
+
+  [ George Guimarães ]
+  * feat: update Elixir icon colors to the official brand palette (#656)
+
+  [ FineFindus ]
+  * feat: add wgsl icon (#655)
+
+  [ Michael Zhao ]
+  * feat: change clang icons to llvm dragon logo (#654)
+  * feat: add taskfile icons (#653)
+
+  [ hankertrix ]
+  * feat: add heic icon (#652)
+  * feat: add avi icon (#642)
+
+  [ gegoune ]
+  * docs: remove non-vim.pack installation methods (#651)
+
+  [ Charles Dong ]
+  * feat: update vite icon and color (#650)
+
+  [ PinkLea ]
+  * feat: add asmdef icon (#648)
+  * feat: add unity icon (#636)
+  * feat: add prefab icon (#637)
+
+  [ Šimon Mandlík ]
+  * feat(#643): add jsonl icon (#644)
+
+  [ Maria Solano ]
+  * fix: use `vim.nonnil` if available (#641)
+
+  [ Skladnayazebra ]
+  * feat: add bitbucket icon (#639)
+
+  [ Francisco José Fernández Naranjo ]
+  * chore: Dockerfile for reproducible dev environment (#632)
+  * fix: update icons for yaml/yml extensions (#629)
+
+  [ antinomie8 ]
+  * feat: add .clangd icon (#625)
+
+ -- Dimitry Ishenko <dimitry.ishenko@gmail.com>  Mon, 28 Dec 2026 15:03:01 -0500
+
 nvim-web-devicons (1:0.100-100-gd746-2) unstable; urgency=medium
 
   * Add Debian Release workflow
